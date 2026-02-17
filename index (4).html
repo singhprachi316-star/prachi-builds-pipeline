@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prachi Singh — Growth Marketing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #faf9f6;
+  --bg2:      #f3f0ea;
+  --bg3:      #eceae3;
+  --white:    #ffffff;
+  --ink:      #1a1a1a;
+  --ink2:     #3d3d3d;
+  --ink3:     #6b6b6b;
+  --ink4:     #a0a0a0;
+  --accent:   #2b5c8a;
+  --accent2:  #c0392b;
+  --accent3:  #1a7a4a;
+  --gold:     #c8922a;
+  --border:   #ddd9d0;
+  --border2:  #c8c3b8;
+  --shadow:   0 2px 24px rgba(0,0,0,0.07);
+  --shadow2:  0 8px 48px rgba(0,0,0,0.10);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(250,249,246,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 56px;
+  height: 64px;
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.nav-logo span { color: var(--accent); font-style: italic; }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+.nav-contact {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--accent);
+  padding: 10px 22px;
+  text-decoration: none;
+  transition: background 0.2s;
+  border-radius: 2px;
+}
+.nav-contact:hover { background: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  padding: 140px 56px 100px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 80px;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.hero-left {}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--accent);
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(56px, 7vw, 96px);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+
+.hero-name strong {
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  font-style: italic;
+}
+
+.hero-tagline {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--ink2);
+  max-width: 520px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.3s both;
+}
+
+.hero-tagline em {
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero-tagline strong {
+  color: var(--ink);
+}
+
+.hero-divider {
+  width: 64px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.35s both;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--ink3);
+  line-height: 1.75;
+  max-width: 480px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.4s both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.5s both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.btn-primary:hover { background: var(--ink); transform: translateY(-1px); box-shadow: var(--shadow); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--border2);
+  color: var(--ink2);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+/* HERO RIGHT — stats card */
+.hero-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow2);
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.5s both;
+}
+
+.hero-card-header {
+  background: var(--accent);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-card-header span {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.d1 { background: #ff6b6b; }
+.d2 { background: #ffd93d; }
+.d3 { background: #6bcb77; }
+
+.hero-card-body { padding: 8px 0; }
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--bg2);
+  transition: background 0.15s;
+}
+.metric-row:last-child { border-bottom: none; }
+.metric-row:hover { background: var(--bg); }
+
+.metric-label {
+  font-size: 13px;
+  color: var(--ink3);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+}
+
+.metric-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+}
+.metric-val.red { color: var(--accent2); }
+.metric-val.green { color: var(--accent3); }
+.metric-val.gold { color: var(--gold); }
+
+.metric-bar-wrap {
+  width: 60px; height: 3px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-left: 12px;
+}
+.metric-bar {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: barGrow 1.8s ease both;
+}
+@keyframes barGrow { from { width: 0 !important; } }
+
+/* ── SHARED SECTION STYLES ── */
+.section {
+  padding: 100px 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.section-tag::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+.section-title strong { font-weight: 700; }
+
+.section-desc {
+  font-size: 16px;
+  color: var(--ink3);
+  max-width: 520px;
+  line-height: 1.75;
+  margin-bottom: 56px;
+}
+
+/* ── FULL-WIDTH DIVIDER BAND ── */
+.band {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.about-body p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink2);
+  margin-bottom: 18px;
+}
+.about-body p strong { color: var(--accent); font-weight: 600; }
+.about-body p em { color: var(--ink); font-style: normal; font-weight: 500; }
+
+.pull-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.55;
+  border-left: 3px solid var(--accent);
+  padding: 16px 24px;
+  background: var(--bg2);
+  margin: 28px 0;
+  border-radius: 0 2px 2px 0;
+}
+
+.timeline {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.timeline-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 20px;
+}
+
+.timeline-items { display: flex; flex-direction: column; gap: 0; }
+
+.t-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.t-item:last-child { border-bottom: none; }
+
+.t-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.t-role {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+.t-role strong { color: var(--ink); font-weight: 500; display: block; }
+
+/* about right — big statement */
+.about-right {}
+
+.about-statement {
+  background: var(--ink);
+  color: var(--white);
+  padding: 40px 36px;
+  border-radius: 3px;
+  margin-bottom: 24px;
+}
+
+.about-statement p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.9);
+}
+
+.about-statement p strong {
+  color: #7ec8e3;
+  font-weight: 400;
+}
+
+.about-statement .author-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-top: 20px;
+  display: block;
+}
+
+.about-skills-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.asp-item {
+  background: var(--white);
+  padding: 18px 20px;
+  transition: background 0.2s;
+}
+.asp-item:hover { background: var(--bg2); }
+
+.asp-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.asp-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* ── CASE STUDIES ── */
+.case-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.case-card:hover {
+  box-shadow: var(--shadow2);
+  transform: translateY(-3px);
+}
+
+.case-top {
+  padding: 36px 40px 28px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: start;
+}
+
+.case-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-style: normal;
+}
+
+.case-co {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 10px;
+}
+
+.case-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.case-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border: 1px solid var(--border2);
+  color: var(--ink3);
+  border-radius: 2px;
+  white-space: nowrap;
+  align-self: start;
+  margin-top: 4px;
+}
+
+.case-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.case-col {
+  padding: 28px 32px;
+  border-right: 1px solid var(--border);
+}
+.case-col:last-child { border-right: none; }
+
+.case-col-head {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.case-col p {
+  font-size: 14px;
+  line-height: 1.78;
+  color: var(--ink2);
+}
+
+.case-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+
+.res-cell {
+  padding: 24px 32px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+  transition: background 0.2s;
+}
+.res-cell:last-child { border-right: none; }
+.res-cell:hover { background: var(--bg3); }
+
+.res-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  line-height: 1;
+}
+.case-card:nth-child(2) .res-num { color: var(--accent2); }
+.case-card:nth-child(3) .res-num { color: var(--accent3); }
+
+.res-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-top: 8px;
+  display: block;
+  line-height: 1.5;
+}
+
+/* ── SKILLS ── */
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+
+.skill-group { margin-bottom: 36px; }
+
+.skill-group-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bg3);
+}
+
+.skill-name {
+  font-size: 14px;
+  color: var(--ink2);
+}
+
+.skill-track {
+  width: 100px; height: 2px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  animation: barGrow 1.5s ease both;
+}
+
+.tools-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tool-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 8px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--ink2);
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.tool-tag:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+.tool-tag.featured { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* ── WHY ME ── */
+.why-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-bottom: 48px;
+  align-items: end;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.why-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow);
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.why-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.why-card:nth-child(2)::before { background: var(--accent2); }
+.why-card:nth-child(3)::before { background: var(--accent3); }
+.why-card:nth-child(4)::before { background: var(--gold); }
+
+.why-card:hover { transform: translateY(-3px); box-shadow: var(--shadow2); }
+.why-card:hover::before { transform: scaleX(1); }
+
+.why-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.why-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.why-body {
+  font-size: 14px;
+  line-height: 1.78;
+  color: var(--ink3);
+}
+.why-body strong { color: var(--accent); font-weight: 600; }
+
+/* ── CTA ── */
+.cta-band {
+  background: var(--ink);
+  padding: 100px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(43,92,138,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(192,57,43,0.15) 0%, transparent 60%);
+}
+
+.cta-inner { position: relative; z-index: 1; }
+
+.cta-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 24px;
+}
+
+.cta-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.cta-heading em {
+  color: #7ec8e3;
+  font-style: italic;
+}
+
+.cta-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.btn-light:hover { background: #7ec8e3; color: var(--ink); }
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.7);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-outline-light:hover { border-color: rgba(255,255,255,0.6); color: white; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 28px 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-left {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  font-style: italic;
+}
+.footer-left span { color: var(--accent); }
+
+.footer-right {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--ink4);
+  letter-spacing: 0.1em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 120px 28px 64px; gap: 40px; }
+  .section { padding: 72px 28px; }
+  .about-grid, .skills-layout, .why-grid, .why-intro { grid-template-columns: 1fr; gap: 32px; }
+  .case-cols { grid-template-columns: 1fr; }
+  .case-col { border-right: none; border-bottom: 1px solid var(--border); }
+  .case-results { grid-template-columns: 1fr; }
+  .res-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  .cta-band { padding: 72px 28px; }
+  footer { padding: 24px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Prachi <span>Singh</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#why">Why Me</a></li>
+  </ul>
+  <a href="mailto:prachisingh2138@yahoo.com" class="nav-contact">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Growth Marketing Portfolio · B2B · SaaS · Cloud Native</div>
+    <h1 class="hero-name">
+      Prachi
+      <strong>Singh</strong>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">
+      I'm not a marketer who learned sales.<br>
+      I'm a <em>sales expert who became your best marketer</em> — because I've sat across from your buyers, heard their objections, and <strong>closed their deals.</strong>
+    </p>
+    <p class="hero-sub">
+      4.5+ years building pipeline, engaging C-suite buyers, and driving measurable outcomes across B2B SaaS, HR tech, and enterprise software markets in the US and India.
+    </p>
+    <div class="hero-buttons">
+      <a href="#cases" class="btn-primary">View Case Studies ↓</a>
+      <a href="mailto:prachisingh2138@yahoo.com" class="btn-secondary">prachisingh2138@yahoo.com →</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-header">
+      <div class="dot d1"></div>
+      <div class="dot d2"></div>
+      <div class="dot d3"></div>
+      <span>&nbsp; Performance Overview</span>
+    </div>
+    <div class="hero-card-body">
+      <div class="metric-row">
+        <span class="metric-label">Experience</span>
+        <span class="metric-val">4.5+ yrs</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:85%"></div></div>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Churn Reduction</span>
+        <span class="metric-val green">28%</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:75%;background:var(--accent3)"></div></div>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Upsell Growth</span>
+        <span class="metric-val red">35%</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:88%;background:var(--accent2)"></div></div>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Platform Activation</span>
+        <span class="metric-val">35%</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:88%"></div></div>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Largest Account</span>
+        <span class="metric-val gold">$56K</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:95%;background:var(--gold)"></div></div>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Avg Deal Closed</span>
+        <span class="metric-val">$13K</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:52%"></div></div>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Leads Managed</span>
+        <span class="metric-val green">200+</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:65%;background:var(--accent3)"></div></div>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Enterprise Accounts</span>
+        <span class="metric-val">150+</span>
+        <div class="metric-bar-wrap"><div class="metric-bar" style="width:70%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="band">
+<section class="section" id="about">
+  <div class="section-tag">01 — Who I Am</div>
+
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p>Most growth marketers have never sat in a sales call with a CTO. They write content <em>about</em> buyers they've only read about in reports, and run campaigns targeting personas they've never actually spoken to.</p>
+
+      <div class="pull-quote">"The best campaigns I've seen were written by people who could close a deal. I can do both — and that changes everything."</div>
+
+      <p>With 4.5+ years selling <strong>HR tech, recruitment platforms, and workforce solutions</strong> to C-suite and D-level decision-makers across US and Indian markets, I've developed something most marketers simply don't have: a deep, experiential understanding of the B2B buyer journey — from the very first cold touch to contract signature.</p>
+
+      <p>At CloudRaft, that translates directly into demand generation campaigns grounded in <em>real buyer pain</em>, content that sounds like it was written <strong>by someone who has actually spoken to hundreds of CTOs</strong>, and growth experiments built on the intuition of someone who has iterated through real sales cycles — not just theory.</p>
+
+      <div class="timeline">
+        <div class="timeline-label">Career Timeline</div>
+        <div class="timeline-items">
+          <div class="t-item">
+            <span class="t-year">2021–2022</span>
+            <span class="t-role"><strong>ICICI Bank</strong>Manager — Client Solutions & Outcome Advisory</span>
+          </div>
+          <div class="t-item">
+            <span class="t-year">2022–2024</span>
+            <span class="t-role"><strong>Infoedge</strong>Senior Manager — Enterprise Solutions</span>
+          </div>
+          <div class="t-item">
+            <span class="t-year">2024–2025</span>
+            <span class="t-role"><strong>CareerBuilder + Monster</strong>Account Manager — B2B SaaS</span>
+          </div>
+          <div class="t-item">
+            <span class="t-year">2025–Now</span>
+            <span class="t-role"><strong>WOCO</strong>Account Executive / BDR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right reveal reveal-d2">
+      <div class="about-statement">
+        <p>Most candidates applying for this role have <strong>never closed a deal with a CTO.</strong> They've read about it. I've done it — hundreds of times, across two continents, in some of the most competitive B2B categories in tech.</p>
+        <p style="margin-top:16px">That lived experience is what separates campaigns that convert from campaigns that just look good.</p>
+        <span class="author-tag">— Prachi Singh, Growth Marketing Candidate</span>
+      </div>
+
+      <div class="about-skills-preview">
+        <div class="asp-item">
+          <div class="asp-label">Markets</div>
+          <div class="asp-value">US + IN</div>
+        </div>
+        <div class="asp-item">
+          <div class="asp-label">Education</div>
+          <div class="asp-value">IBS Hyd</div>
+        </div>
+        <div class="asp-item">
+          <div class="asp-label">Buyers Engaged</div>
+          <div class="asp-value">C-Suite</div>
+        </div>
+        <div class="asp-item">
+          <div class="asp-label">Tools</div>
+          <div class="asp-value">HubSpot+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- CASE STUDIES -->
+<section class="section" id="cases">
+  <div class="section-tag">02 — Case Studies</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:48px">
+    <div>
+      <h2 class="section-title">Real Campaigns.<br><em>Real Results.</em></h2>
+    </div>
+    <p class="section-desc" style="margin-bottom:0">Three campaigns that show exactly how sales intelligence becomes marketing execution — the bridge CloudRaft is looking for.</p>
+  </div>
+
+  <!-- Case 1 -->
+  <div class="case-card reveal">
+    <div class="case-top">
+      <div>
+        <div class="case-num">Case Study 01</div>
+        <div class="case-co">CareerBuilder + Monster · 2024–2025 · US & International Markets</div>
+        <div class="case-title">Scaling Mid-Market Pipeline Through a Multi-Channel Outbound Engine</div>
+      </div>
+      <span class="case-tag">Demand Generation</span>
+    </div>
+    <div class="case-cols">
+      <div class="case-col">
+        <div class="case-col-head">The Problem</div>
+        <p>The US mid-market was a massive untapped opportunity. Inbound leads alone couldn't fill the pipeline at the velocity required. The team needed a systematic, repeatable outbound motion capable of identifying the right buyers — HR and Talent Acquisition leaders — at precisely the right moment in their hiring cycles, across different industries and time zones.</p>
+      </div>
+      <div class="case-col">
+        <div class="case-col-head">The Strategy</div>
+        <p>Built a multi-channel outbound engine combining LinkedIn Sales Navigator prospecting with precision-targeted email drip sequences. Each sequence was segmented by company size, industry vertical, and hiring pain point. Messaging led with ROI triggers that convert technical buyers: time-to-hire reduction, integration capability, and compliance risk — not product features.</p>
+      </div>
+      <div class="case-col">
+        <div class="case-col-head">The Execution</div>
+        <p>Managed 200+ leads through Salesforce with rigorous CRM hygiene for accurate pipeline forecasting. Ran tailored product demos mapping platform capabilities to customer-specific hiring workflows. Partnered with Sales and Marketing for seamless pre-to-post sales handoffs that protected deal momentum and maintained customer trust through the full cycle.</p>
+      </div>
+    </div>
+    <div class="case-results">
+      <div class="res-cell">
+        <span class="res-num">$56K</span>
+        <span class="res-label">Largest account scaled through strategic expansion</span>
+      </div>
+      <div class="res-cell">
+        <span class="res-num">35%</span>
+        <span class="res-label">Increase in upsell opportunities driven</span>
+      </div>
+      <div class="res-cell">
+        <span class="res-num">$12–13K</span>
+        <span class="res-label">Average mid-market deal closed consistently</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case 2 -->
+  <div class="case-card reveal reveal-d1">
+    <div class="case-top">
+      <div>
+        <div class="case-num">Case Study 02</div>
+        <div class="case-co">Infoedge · 2022–2024 · 150+ Enterprise Accounts</div>
+        <div class="case-title">Turning a Churn Crisis Into a Retention & Expansion Playbook</div>
+      </div>
+      <span class="case-tag">Retention Marketing</span>
+    </div>
+    <div class="case-cols">
+      <div class="case-col">
+        <div class="case-col-head">The Problem</div>
+        <p>Enterprise accounts were churning because they weren't activating the platform deeply enough to see ROI — a classic B2B adoption failure. Clients were paying for a job board when the product could serve as their entire hiring infrastructure. The narrative was broken at the executive level, and no one was addressing it with data or structure.</p>
+      </div>
+      <div class="case-col">
+        <div class="case-col-head">The Strategy</div>
+        <p>Designed a structured account engagement program built on three pillars: QBRs that reframed success metrics, proactive renewal planning starting 90 days before expiry, and executive-level narrative shifts that repositioned the product from cost centre to strategic hiring asset. The goal was to fundamentally change how leadership perceived ROI.</p>
+      </div>
+      <div class="case-col">
+        <div class="case-col-head">The Execution</div>
+        <p>Ran executive business reviews using each account's own hiring data to surface gaps and expansion opportunities. Built 30-day activation workflows tied to specific hiring KPIs so clients hit value milestones fast. Fed cross-functional insights to Product and Engineering — creating a feedback loop that improved the product based on real frontline customer intelligence.</p>
+      </div>
+    </div>
+    <div class="case-results">
+      <div class="res-cell">
+        <span class="res-num">28%</span>
+        <span class="res-label">Churn reduction across enterprise portfolio</span>
+      </div>
+      <div class="res-cell">
+        <span class="res-num">35%</span>
+        <span class="res-label">Platform activation achieved within 30 days</span>
+      </div>
+      <div class="res-cell">
+        <span class="res-num">150+</span>
+        <span class="res-label">Enterprise accounts retained and grown</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case 3 -->
+  <div class="case-card reveal reveal-d2">
+    <div class="case-top">
+      <div>
+        <div class="case-num">Case Study 03</div>
+        <div class="case-co">WOCO · 2025–Present · Early-Stage HRMS Startup</div>
+        <div class="case-title">Building Pipeline From Zero for an Early-Stage B2B SaaS Product</div>
+      </div>
+      <span class="case-tag">Full-Funnel Growth</span>
+    </div>
+    <div class="case-cols">
+      <div class="case-col">
+        <div class="case-col-head">The Problem</div>
+        <p>No brand recognition. No marketing playbook. No warm pipeline. WOCO needed to build awareness and generate qualified leads among HR Heads, TA leaders, and founders — buyers with extremely high noise immunity who had seen every generic SaaS pitch imaginable. The challenge: break through with precision and limited resources.</p>
+      </div>
+      <div class="case-col">
+        <div class="case-col-head">The Strategy</div>
+        <p>Designed a buyer-first outreach framework that led with pain, not product. Instead of "here's our HRMS," the approach opened with "here's the payroll compliance risk we know you're carrying." Weekly LinkedIn and email campaigns were calibrated by industry, headcount bracket, and seasonal hiring triggers — contextual precision that only comes from genuinely knowing buyers.</p>
+      </div>
+      <div class="case-col">
+        <div class="case-col-head">The Execution</div>
+        <p>Owned the full B2B cycle — cold outreach, discovery, tailored HRMS demos, negotiation, and closure. Built demo narratives that mapped payroll, attendance, leave, and employee lifecycle modules to each customer's operational context — not generic product walkthroughs. Maintained rigorous CRM data hygiene for accurate pipeline reporting throughout.</p>
+      </div>
+    </div>
+    <div class="case-results">
+      <div class="res-cell">
+        <span class="res-num">Weekly</span>
+        <span class="res-label">LinkedIn + email campaigns running</span>
+      </div>
+      <div class="res-cell">
+        <span class="res-num">End-to-end</span>
+        <span class="res-label">Full cycle owned from outreach to close</span>
+      </div>
+      <div class="res-cell">
+        <span class="res-num">0 → Pipeline</span>
+        <span class="res-label">Built from scratch with zero brand equity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="band">
+<section class="section" id="skills">
+  <div class="section-tag">03 — Capabilities</div>
+  <h2 class="section-title" style="margin-bottom:48px">Skills & <em>Toolkit</em></h2>
+
+  <div class="skills-layout">
+    <div class="reveal">
+      <div class="skill-group">
+        <div class="skill-group-title">Demand Generation</div>
+        <div class="skill-item"><span class="skill-name">LinkedIn Outbound Campaigns</span><div class="skill-track"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Email Drip Sequences</span><div class="skill-track"><div class="skill-fill" style="width:92%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">B2B Pipeline Building</span><div class="skill-track"><div class="skill-fill" style="width:96%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Lead Segmentation & Scoring</span><div class="skill-track"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">US & India Market Outreach</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Content & Messaging</div>
+        <div class="skill-item"><span class="skill-name">Buyer Persona Messaging</span><div class="skill-track"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Sales Copy & Email Writing</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">C-Suite Presentations</span><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Technical Value Translation</span><div class="skill-track"><div class="skill-fill" style="width:84%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Product Demo Narratives</span><div class="skill-track"><div class="skill-fill" style="width:92%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-d2">
+      <div class="skill-group">
+        <div class="skill-group-title">Growth & Analytics</div>
+        <div class="skill-item"><span class="skill-name">CRM Pipeline Management</span><div class="skill-track"><div class="skill-fill" style="width:96%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Account Expansion Strategy</span><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">QBR Design & Execution</span><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Campaign Performance Tracking</span><div class="skill-track"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Cross-functional Collaboration</span><div class="skill-track"><div class="skill-fill" style="width:92%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Platforms</div>
+        <div class="tools-wrap">
+          <span class="tool-tag featured">HubSpot</span>
+          <span class="tool-tag featured">Salesforce</span>
+          <span class="tool-tag featured">LinkedIn Sales Nav</span>
+          <span class="tool-tag">Apollo.io</span>
+          <span class="tool-tag">Outreach.io</span>
+          <span class="tool-tag">ZoomInfo</span>
+          <span class="tool-tag">Google Workspace</span>
+          <span class="tool-tag">Zoom</span>
+          <span class="tool-tag">Loom</span>
+          <span class="tool-tag">Notion</span>
+          <span class="tool-tag">Canva</span>
+          <span class="tool-tag">Google Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- WHY ME -->
+<section class="section" id="why">
+  <div class="section-tag">04 — The Case for Me</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:48px">
+    <h2 class="section-title">Why a Sales Expert Is Your Best <em>Marketer</em></h2>
+    <p class="section-desc" style="margin-bottom:0">CloudRaft needs someone who speaks credibly to CTOs and Engineering Heads. Most marketers can't. I can — because I've done it, repeatedly, for years.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">🎯</span>
+      <div class="why-title">I Know Your Buyer Cold</div>
+      <div class="why-body">Most marketers write campaigns <em>about</em> CTOs. I've spent years <strong>talking directly to them</strong> — understanding their language, objections, KPIs, and procurement processes. That intelligence makes every campaign sharper, every post more credible, every piece of content more likely to stop the scroll.</div>
+    </div>
+    <div class="why-card reveal reveal-d1">
+      <span class="why-icon">📈</span>
+      <div class="why-title">I Think in Pipeline, Not Impressions</div>
+      <div class="why-body">My entire career has been measured in <strong>revenue outcomes</strong>. I don't optimise for vanity metrics — I optimise for pipeline stages, conversion rates, and deal velocity. CloudRaft needs a marketer who bridges brand and revenue. That's exactly the gap I live in.</div>
+    </div>
+    <div class="why-card reveal reveal-d2">
+      <span class="why-icon">⚡</span>
+      <div class="why-title">I Run Experiments Fast</div>
+      <div class="why-body">Outbound campaigns are rapid-cycle experimentation — test a subject line today, read the open rate tomorrow, rewrite by Thursday. That test-and-learn muscle transfers <strong>directly into growth marketing</strong>. I don't need a separate playbook to iterate — it's how I've always operated.</div>
+    </div>
+    <div class="why-card reveal reveal-d3">
+      <span class="why-icon">🔗</span>
+      <div class="why-title">I Operate with Full Ownership</div>
+      <div class="why-body">At every role, I owned the <strong>complete cycle</strong> — from cold target identification to closed outcome. No hand-holding, no waiting for direction. CloudRaft needs someone who acts like an owner from day one. That's how I've worked my entire career — with autonomy, accountability, and urgency.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Ready to Build Together?</div>
+    <h2 class="cta-heading">Let's Build CloudRaft's<br><em>Growth Engine</em></h2>
+    <p class="cta-sub">I bring something most candidates can't — a genuine understanding of your buyer, backed by years of closing them. Let's talk about what that means for CloudRaft's pipeline.</p>
+    <div class="cta-buttons">
+      <a href="mailto:prachisingh2138@yahoo.com" class="btn-light">prachisingh2138@yahoo.com →</a>
+      <a href="tel:+917903090437" class="btn-outline-light">+91 79030 90437</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">Prachi <span>Singh</span></div>
+  <div class="footer-right">Growth Marketing · Delhi, NCR · 2025</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
